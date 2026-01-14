@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pillbox - ჭკვიანი წამლის ყუთი</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            color: white;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .university-info {
+            margin-top: 30px;
+            font-size: 1.1em;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 2em;
+        }
+
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 50px;
+            margin: 40px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin: 30px 0 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .feature-description {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .member-avatar {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .member-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .member-role {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .spec-item {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-item:hover {
+            border-left-width: 8px;
+            transform: translateX(5px);
+        }
+
+        .spec-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .gantt-container {
+            overflow-x: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .gantt-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .gantt-table th,
+        .gantt-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .gantt-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .gantt-table .task-name {
+            text-align: left;
+            font-weight: 500;
+            background: #f8f9fa;
+        }
+
+        .gantt-table .active {
+            background: #4CAF50;
+        }
+
+        .gantt-table .milestone {
+            background: transparent;
+            position: relative;
+        }
+
+        .gantt-table .milestone::before {
+            content: '♦';
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .milestone-legend {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .milestone-legend h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .milestone-legend ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .milestone-legend li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .milestone-legend li:last-child {
+            border-bottom: none;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.2);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            nav ul { gap: 15px; font-size: 0.9em; }
+            section { padding: 40px 30px; }
+            .gantt-table { font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">მთავარი</a></li>
+            <li><a href="#about">შესახებ</a></li>
+            <li><a href="#features">ფუნქციები</a></li>
+            <li><a href="#tech">ტექნოლოგია</a></li>
+            <li><a href="#team">გუნდი</a></li>
+            <li><a href="#timeline">გეგმა</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>💊 ჭკვიანი წამლის ყუთი</h1>
+        <p class="subtitle">Smart Pillbox - თქვენი ჯანმრთელობის ციფრული მეგობარი</p>
+        <div class="university-info">
+            <p><strong>ილიას სახელმწიფო უნივერსიტეტი</strong></p>
+            <p>კომპიუტერული ინჟინერიის საბაკალავრო პროგრამა • 2025</p>
+        </div>
+        <div class="scroll-indicator">⬇</div>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>🎯 პროექტის შესახებ</h2>
+            <p>მედიკამენტების მიღების გრაფიკის დაცვა თანამედროვე ჯანდაცვის ერთ-ერთ მნიშვნელოვან გამოწვევას წარმოადგენს. ჩვენი ჭკვიანი წამლის ყუთი არის ინოვაციური გადაწყვეტა, რომელიც ამცირებს წამლის გამოტოვების რისკს და უზრუნველყოფს მკაცრი სამედიცინო გრაფიკის დაცვას.</p>
+            
+            <p><strong>რატომ არის ეს მნიშვნელოვანი?</strong></p>
+            <p>დოზის გამოტოვებამ ან არასწორმა მიღებამ შესაძლოა გამოიწვიოს მკურნალობის ეფექტურობის შემცირება და ჯანმრთელობის სერიოზული გართულებები. ჩვენი სისტემა შექმნილია იმისთვის, რომ ეს პრობლემა ავტომატურად გადაწყვიტოს.</p>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; margin-top: 30px; text-align: center;">
+                <h3 style="color: white; margin-top: 0;">✨ ძირითადი მახასიათებლები</h3>
+                <p style="color: white; font-size: 1.2em;">🎯 ავტომატური დროის კონტროლი | 🔔 ხმოვანი შეტყობინებები | 📱 მარტივი კონფიგურაცია | 🔋 ენერგოეფექტური</p>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>⚡ ფუნქციონალი</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">⏰</span>
+                    <div class="feature-title">RTC დროის კონტროლი</div>
+                    <p class="feature-description">DS3231 მოდული უზრუნველყოფს ზუსტ დროის აღრიცხვას და მუშაობს ელექტროენერგიის გათიშვის შემთხვევაშიც.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔓</span>
+                    <div class="feature-title">ავტომატური გახსნა</div>
+                    <p class="feature-description">Mini Push-Pull სოლენოიდები ავტომატურად ხსნიან შესაბამის განყოფილებას განსაზღვრულ დროს.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔔</span>
+                    <div class="feature-title">ხმოვანი სიგნალი</div>
+                    <p class="feature-description">აქტიური ბუზერი გამოსცემს ხმოვან შეტყობინებას წამლის მიღების დროის შესახებ.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">✅</span>
+                    <div class="feature-title">უკუკავშირი</div>
+                    <p class="feature-description">Limit Switch აფიქსირებს წამლის რეალურ მიღებას და წყვეტს სიგნალს.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <div class="feature-title">QR კონფიგურაცია</div>
+                    <p class="feature-description">QR კოდის სკანირებით დაუკავშირდით Wi-Fi-ს და დააყენეთ გრაფიკი ვებ-ინტერფეისიდან.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔋</span>
+                    <div class="feature-title">სტაბილური კვება</div>
+                    <p class="feature-description">12V DC ადაპტერი Buck Converter-ით უზრუნველყოფს სისტემის საიმედო მუშაობას.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech">
+            <h2>🔧 ტექნიკური სპეციფიკაციები</h2>
+            
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span class="spec-icon">🧠</span>
+                    <div class="spec-label">მიკროკონტროლერი</div>
+                    <p>ESP32 - Wi-Fi მოდული, მრავალრიცხოვანი GPIO პინები</p>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-icon">🕐</span>
+                    <div class="spec-label">RTC მოდული</div>
+                    <p>DS3231 - მაღალი სიზუსტის დროის აღრიცხვა</p>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-icon">🔌</span>
+                    <div class="spec-label">სოლენოიდები</div>
+                    <p>Mini Push-Pull ტიპი - ორი დამოუკიდებელი განყოფილება</p>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-icon">🔊</span>
+                    <div class="spec-label">ბუზერი</div>
+                    <p>აქტიური ტიპი - ხმოვანი შეტყობინებებისთვის</p>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-icon">🎛️</span>
+                    <div class="spec-label">სენსორები</div>
+                    <p>Limit Switch - თითოეულ განყოფილებაში</p>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-icon">⚡</span>
+                    <div class="spec-label">კვება</div>
+                    <p>12V DC → Buck Converter → 5V სტაბილური</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px;">📡 სტანდარტები</h3>
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <div class="spec-label">IEEE 802.11</div>
+                    <p>Wi-Fi კავშირი ESP32 და სმარტფონს შორის</p>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-label">IEC 62368-1</div>
+                    <p>ელექტრონული მოწყობილობების უსაფრთხოება</p>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-label">IEC 61000</div>
+                    <p>ელექტრომაგნიტური თავსებადობა (EMC)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="team">
+            <h2>👥 ჩვენი გუნდი</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👩‍💻</div>
+                    <div class="member-name">ნარმინ სეიდოვა</div>
+                    <div class="member-role">პროგრამული უზრუნველყოფა & სისტემის არქიტექტურა</div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">👩‍💻</div>
+                    <div class="member-name">აინურ ალახვერდიევა</div>
+                    <div class="member-role">აპარატურული უზრუნველყოფა & ელექტრონიკა</div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-avatar">👨‍💻</div>
+                    <div class="member-name">ხამათი აბაზოვი</div>
+                    <div class="member-role">მექანიკური დიზაინი & ინტეგრაცია</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: #f8f9fa; border-radius: 15px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎓 პროექტის ხელმძღვანელები</h3>
+                <p style="font-size: 1.2em; color: #555;">პროფ. დავით ჩხაიძე • პროფ. გიორგი მოდებაძე</p>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>📅 განტის დიაგრამა - პროექტის გეგმა</h2>
+            
+            <div class="gantt-container">
+                <table class="gantt-table">
+                    <thead>
+                        <tr>
+                            <th>დავალებები</th>
+                            <th colspan="4">მარტი</th>
+                            <th colspan="4">აპრილი</th>
+                            <th colspan="4">მაისი</th>
+                            <th colspan="4">ივნისი</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th>კვირა 1</th>
+                            <th>კვირა 2</th>
+                            <th>კვირა 3</th>
+                            <th>კვირა 4</th>
+                            <th>კვირა 1</th>
+                            <th>კვირა 2</th>
+                            <th>კვირა 3</th>
+                            <th>კვირა 4</th>
+                            <th>კვირა 1</th>
+                            <th>კვირა 2</th>
+                            <th>კვირა 3</th>
+                            <th>კვირა 4</th>
+                            <th>კვირა 1</th>
+                            <th>კვირა 2</th>
+                            <th>კვირა 3</th>
+                            <th>კვირა 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="task-name">ESP32-ის დაპროგრამება</td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">სენსორების ინტეგრაცია</td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">კავშირის სისტემების და დროადგენის ინტეგრაცია</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">ყუთის ფიზიკური კონსტრუქცია და ამძრავი კომპონენტების გამოცდა</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">სისტემის სრული ინტეგრაცია</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">სისტემური ტესტირება, ოპტიმიზაცია და ოპტიმიზაცია</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td class="active"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">დოკუმენტაციის და პროექტის დასრულება</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="active"></td>
+                        </tr>
+                        <tr>
+                            <td class="task-name">მნიშვნელოვანი ეტაპები (Milestones)</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="milestone"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="milestone"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="milestone"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="milestone-legend">
+                <h4>♦ მნიშვნელოვანი ეტაპები (Milestones):</h4>
+                <ul>
+                    <li><strong>M1:</strong> სისტემის ლოგიკის თანაბა - მარტი, კვირა 1 (კვირა 5)</li>
+                    <li><strong>M2:</strong> ფიზიკური პროტოტიპის დასრულება - მაისი, კვირა 2 (კვირა 10)</li>
+                    <li><strong>M3:</strong> სრულო სისტემური ინტეგრაცია - მაისი, კვირა 4/ივნისი, კვირა 1 (კვირა 14)</li>
+                    <li><strong>M4:</strong> საბოლოო ვალიდაცია - ივნისი, კვირა 4 (კვირა 16)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="progress">
+            <h2>📊 მიმდინარე პროგრესი</h2>
+            
+            <div class="spec-grid">
+                <div class="spec-item" style="border-left-color: #4CAF50;">
+                    <span class="spec-icon">✅</span>
+                    <div class="spec-label">კონცეპტუალური ეტაპი</div>
+                    <p><strong>100% დასრულებული</strong> - ყველა კომპონენტი (ESP32, RTC, Buzzer, Limit Switches) შერჩეული და დაზუსტებული</p>
+                </div>
+
+                <div class="spec-item" style="border-left-color: #4CAF50;">
+                    <span class="spec-icon">💻</span>
+                    <div class="spec-label">პროგრამული უზრუნველყოფა</div>
+                    <p><strong>80% მზადაა</strong> - გრაფიკის მართვის ლოგიკა განსაზღვრულია, Buzzer-ის გააქტიურება მზად არის ინტეგრაციისთვის</p>
+                </div>
+
+                <div class="spec-item" style="border-left-color: #FFC107;">
+                    <span class="spec-icon">🔧</span>
+                    <div class="spec-label">მექანიკური დიზაინი</div>
+                    <p><strong>მიმდინარეობს</strong> - 2 განყოფილებიანი კორპუსის კონცეპტუალური დიზაინი მზადაა, 3D მოდელირება დაწყებულია</p>
+                </div>
+
+                <div class="spec-item" style="border-left-color: #FF5722;">
+                    <span class="spec-icon">🔌</span>
+                    <div class="spec-label">სისტემის ინტეგრაცია</div>
+                    <p><strong>დასაწყებია</strong> - ელექტრონული კომპონენტების მოლოდინში, გაყვანილობისა და დადუღების მომდევნო ეტაპი</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; text-align: center;">
+                <h3 style="color: white; margin-bottom: 15px;">🎯 ჩვენი ვალდებულება</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">ჩვენი გუნდი მონდომებულია შექმნას საიმედო და ფუნქციური პროტოტიპი, რომელიც ღირსეულად წარმოაჩენს ISU-ს რეპუტაციას. ყველაფერს გავაკეთებთ პროექტის დროულად და ხარისხიანად დასრულებისთვის!</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>📬 კონტაქტი და რესურსები</h2>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="display: inline-block; text-align: left; max-width: 600px;">
+                    <div style="padding: 20px; margin: 10px 0; background: #f8f9fa; border-radius: 10px;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">🔗 GitHub რეპოზიტორია</h3>
+                        <p><a href="https://github.com/Narmies/Smart-Pillbox-Project" target="_blank" style="color: #764ba2; text-decoration: none; font-size: 1.1em;">github.com/Narmies/Smart-Pillbox-Project</a></p>
+                    </div>
+
+                    <div style="padding: 20px; margin: 10px 0; background: #f8f9fa; border-radius: 10px;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">🏛️ უნივერსიტეტი</h3>
+                        <p style="font-size: 1.1em;">ილიას სახელმწიფო უნივერსიტეტი<br>ბიზნესის, ტექნოლოგიებისა და განათლების ფაკულტეტი<br>ტექნოლოგიების სკოლა</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="cta-section">
+        <h2 style="margin-bottom: 30px;">მზად ხართ შეიტყოთ მეტი?</h2>
+        <a href="https://github.com/Narmies/Smart-Pillbox-Project" class="cta-button" target="_blank">🔍 იხილეთ GitHub-ზე</a>
+        <a href="#about" class="cta-button">📖 წაიკითხეთ დოკუმენტაცია</a>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2em; margin-bottom: 15px;"><strong>ჭკვიანი წამლის ყუთი - Smart Pillbox</strong></p>
+        <p>© 2025 ილიას სახელმწიფო უნივერსიტეტი</p>
+        <p style="margin-top: 10px;">გუნდი: ნარმინ სეიდოვა, აინურ ალახვერდიევა, ხამათი აბაზოვი</p>
+        <p style="margin-top: 10px;">ხელმძღვანელები: პროფ. დავით ჩხაიძე, პროფ. გიორგი მოდებაძე</p>
+        <p style="margin-top: 20px; opacity: 0.8;">🏥 ჯანმრთელობა პირველ რიგშია • 💊 არასოდეს გამოტოვოთ დოზა</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Add hover effect to feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+
+        // Initialize first section
+        setTimeout(() => {
+            const firstSection = document.querySelector('section');
+            if (firstSection) {
+                firstSection.style.opacity = '1';
+                firstSection.style.transform = 'translateY(0)';
+            }
+        }, 100);
+    </script>
+</body>
+</html>
